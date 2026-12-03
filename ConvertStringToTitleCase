@@ -1,0 +1,40 @@
+
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        sc.nextLine();
+
+        while (n > 0) {
+
+            String sentence = sc.nextLine();
+            String[] arr = sentence.trim().split(" ");
+
+            String result = "";
+
+            for (String w : arr) {
+
+                if (w.equals(w.toUpperCase())) {
+                    result = result + w;
+                } 
+                else {
+                    result = result + w.substring(0, 1).toUpperCase()
+                            + w.substring(1).toLowerCase();
+                }
+
+                result = result + " ";
+            }
+
+            System.out.println(result.trim());
+
+            n--;
+        }
+
+    }
+}
+
+
